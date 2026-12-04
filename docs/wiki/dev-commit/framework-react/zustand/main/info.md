@@ -1,5 +1,9 @@
 # Информация
 
+## Информация
+
 ::: info
-https://docs.pmnd.rs/zustand/getting-started/introduction
+
+- https://zustand.docs.pmnd.rs/learn/getting-started/introduction - Документация
+
 :::

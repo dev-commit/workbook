@@ -1,15 +1,16 @@
 # create()
 
-./src/store/store.ts
+## Варианты
 
-## Один файл store.ts
+### Один файл store.ts
 
-```js
-import { create } from "zustand"
+```ts
+// src/store/store.ts
+import { create } from "zustand";
 
 export interface IStore {
-  name: string
-  setName: (name: string) => void
+  name: string;
+  setName: (name: string) => void;
 }
 
 const useStore = create<IStore>((set, get) => ({
@@ -17,40 +18,42 @@ const useStore = create<IStore>((set, get) => ({
   setName: (name: string) => {
     set({
       name,
-    })
+    });
   },
-}))
+}));
 
-export default useStore
+export default useStore;
 ```
 
-## Файл для каждого элемента
+### Файл для каждого элемента
 
-- Основная директория: ./src/store
-- Все функции типа createUser() хранятся в директории ./store/elements
+- Основная директория: _./src/store_
+- Все функции типа _createUser()_ хранятся в директории _./store/elements_
 
-```js
-import { create } from "zustand"
+::: code-group
 
-import { IStoreUser, createUser } from "./elements/user"
+```ts [store.ts]
+import { create } from "zustand";
+
+import { IStoreUser, createUser } from "./elements/user";
 
 export interface IStore extends IStoreUser {}
 
 const useStore = create<IStore>((set, get) => {
   return {
     ...createUser(set, get),
-  }
-})
+  };
+});
 
-export default useStore
+export default useStore;
 ```
 
-```js
-import { TStoreGet, TStoreSet } from "../types"
+```ts [elements/user.ts]
+import type { TStoreGet, TStoreSet } from "../types";
 
 export interface IStoreUser {
-  name: string
-  setName: (name: string) => void
+  name: string;
+  setName: (name: string) => void;
 }
 
 export const createUser = (set: TStoreSet, get: TStoreGet): IStoreUser => {
@@ -59,26 +62,22 @@ export const createUser = (set: TStoreSet, get: TStoreGet): IStoreUser => {
     setName: (name: string) => {
       set({
         name,
-      })
+      });
     },
-  }
-}
+  };
+};
 ```
 
-```js
-import { IStore } from "./store"
+```ts [types.ts]
+import type { StoreApi } from "zustand";
+import type { IStore } from "./store";
 
-export type TStoreGet = () => IStore
-export type TStoreSet = {
-  (
-    partial:
-      | IStore
-      | Partial<IStore>
-      | ((state: IStore) => IStore | Partial<IStore>),
-    replace?: false,
-  ): void
-  (state: IStore | ((state: IStore) => IStore), replace: true): void
-}
+// Типы set и get берутся из zustand - не нужно вручную повторять сигнатуру setState
+export type TStoreGet = StoreApi<IStore>["getState"];
+export type TStoreSet = StoreApi<IStore>["setState"];
 ```
 
-- Возможно, следует поправить TStoreGet
+:::
+
+- `TStoreGet` и `TStoreSet` - типы `get` и `set` из `StoreApi` zustand, поэтому совпадают с тем, что передаёт `create`
+- Официальный вариант того же подхода - Slices pattern: тип функции модуля задаётся через `StateCreator<IStore, [], [], IStoreUser>`, и файл `types.ts` не нужен

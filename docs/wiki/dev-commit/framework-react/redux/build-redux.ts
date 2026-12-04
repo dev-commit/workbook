@@ -5,7 +5,7 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/redux/";
-const title = "Redux";
+const title = "✅ Redux";
 const theme: TThemeTopics = "actual";
 
 const topics: ISidebarTopics[] = [
@@ -15,6 +15,7 @@ const topics: ISidebarTopics[] = [
       ["common/redux-compare", emoji.fire + "Сравнение React-библиотек"],
       ["common/flux", emoji.theory + "Flux"],
       ["common/principles-fp", emoji.theory + "Принципы FP"],
+      ["common/file-structure", "Структура файлов"],
     ],
   },
   {

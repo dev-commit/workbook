@@ -1,8 +1,8 @@
 # Сравнение React-библиотек
 
-|               | Website                       | NPM                                                  | CodeSandbox                                         |
-| ------------- | ----------------------------- | ---------------------------------------------------- | --------------------------------------------------- |
-| Redux         | https://redux.js.org/         | npm i --save redux                                   | Директория "redux" аналогична "React-Redux (Basic)" |
-| React Redux   | https://react-redux.js.org/   | npm i --save redux react-redux                       | Директория "redux" аналогична "Redux (Basic)"       |
-| Redux Toolkit | https://redux-toolkit.js.org/ | npm i --save react-redux @reduxjs/toolkit            |                                                     |
-| Redux Saga    | https://redux-saga.js.org/    | npm i --save react-redux @reduxjs/toolkit redux-saga |                                                     |
+|                   | Website                       | NPM                                                    | CodeSandbox                                                                                                                                                  |
+| ----------------- | ----------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Redux**         | https://redux.js.org/         | `npm i --save redux`                                   | <v-sandbox codesandbox url="https://codesandbox.io/s/redux-basic-4s77yh" title="Redux (Basic)" /> _Директория "redux" аналогична "React-Redux (Basic)"_      |
+| **React Redux**   | https://react-redux.js.org/   | `npm i --save redux react-redux`                       | <v-sandbox codesandbox url="https://codesandbox.io/s/reactredux-basic-kfvp2s" title="React-Redux (Basic)" /> _Директория "redux" аналогична "Redux (Basic)"_ |
+| **Redux Toolkit** | https://redux-toolkit.js.org/ | `npm i --save react-redux @reduxjs/toolkit`            | <v-sandbox codesandbox url="https://codesandbox.io/s/reduxtoolkit-basic-fz4tym" title="Redux-Toolkit (Basic)" />                                             |
+| **Redux Saga**    | https://redux-saga.js.org/    | `npm i --save react-redux @reduxjs/toolkit redux-saga` | <v-sandbox codesandbox url="https://codesandbox.io/s/redux-saga-basic-z688sq" title="Redux-Saga (Basic)" />                                                  |

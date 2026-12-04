@@ -1,7 +1,13 @@
 # combineReducers
 
+## Информация
+
+::: tip Определение
+
 - **combineReducers** - объединение нескольких reducer
 
+:::
+
 ```js
-import { combineReducers } from 'redux';
+import { combineReducers } from "redux";
 ```

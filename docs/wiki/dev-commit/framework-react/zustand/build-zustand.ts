@@ -4,7 +4,7 @@ import { getTopicSubtitle, getThemeMenu } from "docs/utils";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/zustand/";
-const title = "Zustand";
+const title = "✅ Zustand";
 const theme: TThemeTopics = "actual";
 
 const topics: ISidebarTopics[] = [
