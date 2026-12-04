@@ -1,6 +1,10 @@
 # Информация
 
+## Информация
+
 ::: info
-http://expressjs.com/
-http://expressjs.com/ru/
+
+- http://expressjs.com/ - EN
+- http://expressjs.com/ru/ - RU
+
 :::

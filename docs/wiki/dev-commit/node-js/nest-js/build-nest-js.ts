@@ -5,7 +5,7 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "node-js/nest-js/";
-const title = "Nest.js";
+const title = "✅ Nest.js";
 const theme: TThemeTopics = "actual";
 
 const topics: ISidebarTopics[] = [
@@ -41,7 +41,7 @@ const topics: ISidebarTopics[] = [
     title: "Инструменты",
     children: [
       ["libs/cli", "Nest CLI"],
-      ["libs/mongodb", "Mongodb"],
+      ["libs/mongodb", "MongoDB"],
     ],
   },
 ];

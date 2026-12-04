@@ -1,6 +1,8 @@
 # Nest CLI
 
-### 1. Получить спискок команд Nest CLI
+## Алгоритм
+
+### 1. Получить список команд Nest CLI
 
 ```bash
 nest generate --help
@@ -9,6 +11,6 @@ nest generate --help
 ### 2. Создать новый контроллер
 
 ```bash
-nest generate controller products # полная запись
-nest g co products                # сокращенная запись
+nest generate controller products # Полная запись
+nest g co products                # Сокращенная запись
 ```

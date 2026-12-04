@@ -1,5 +1,9 @@
-# Mongodb
+# MongoDB
+
+## Информация
 
 ::: info
-https://docs.nestjs.com/techniques/mongodb
+
+- https://docs.nestjs.com/techniques/mongodb
+
 :::

@@ -1,12 +1,12 @@
-# get()
+# `get()`
+
+## Пример
 
 ```js
-const express = require('express');
+const express = require("express");
 const app = express();
-```
 
-```js
-app.get('/url', (req, res) => {
-    //
+app.get("/url", (req, res) => {
+  //
 });
 ```

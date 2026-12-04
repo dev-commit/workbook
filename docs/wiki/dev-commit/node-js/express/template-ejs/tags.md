@@ -1,5 +1,7 @@
 # Tags
 
+## Варианты
+
 ### Подключение файла "header"
 
 ```html
@@ -14,8 +16,9 @@
 
 ### Вывод массива "arr"
 
+<!-- prettier-ignore -->
 ```html
 <% arr.map(item => { %>
-    <div><%= item %></div>
+  <div><%= item %></div>
 <% }); %>
 ```

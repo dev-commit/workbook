@@ -40,8 +40,5 @@
 - docs/wiki/dev-commit/testing/cypress
 - docs/wiki/dev-commit/testing/react-testing
 
-- docs/wiki/dev-commit/node-js/express
-- docs/wiki/dev-commit/node-js/nest-js
-
 - docs/wiki/dev-commit/common/webpack
 - docs/wiki/dev-commit/common/blockchain

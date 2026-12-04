@@ -1,6 +1,14 @@
 # Информация
 
+## Информация
+
 ::: info
-https://nestjs.com/
+
+- https://nestjs.com/
+
 :::
-- Nest - обёртка над Express
+
+::: tip
+
+- **Nest** - обёртка над Express (по умолчанию). Вместо Express можно подключить Fastify
+  :::

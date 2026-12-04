@@ -1,51 +1,52 @@
 # Структура
 
-› index.js
-📂 public
-    › styles.css
-📂 views
-    › news.ejs
-    📂 blocks
-        › header.ejs
+```bash
+├── index.js
+├── 📂 public
+│   └── styles.css
+└── 📂 views
+    ├── news.ejs
+    └── 📂 blocks
+        └── header.ejs
+```
 
 ## Пример
 
-### index.js
+- В "blocks/header" обычный html-код
 
-```js
-const express = require('express');
+::: code-group
+
+```js [index.js]
+const express = require("express");
 const app = express();
-app.use('/public', express.static('public'));
-```
+app.use("/public", express.static("public"));
 
-```js
 // Указание шаблонизатора
-app.set('view engine', 'ejs');
+app.set("view engine", "ejs");
 
-app.get('/news', (req, res) => {
-    // Берем шаблон "news.ejs" из "views"
-    // Передаем объект с ключами: "value" и "arr"
-    res.render('news', {value: 'Value',arr: [1, 2, 3, 4]
-    });
+app.get("/news", (req, res) => {
+  // Берем шаблон "news.ejs" из "views".
+  // Передаем объект с ключами: "value" и "arr"
+  res.render("news", {
+    value: "Value",
+    arr: [1, 2, 3, 4],
+  });
 });
-```
 
-```js
 app.listen(3000);
 ```
 
-### views/news.ejs
-
-- В "blocks/header" обычный html-код
-
-```html
+<!-- prettier-ignore -->
+```html [views/news.ejs]
 <%- include('blocks/header'); %>
 
-<%=value%>
+<%= value %>
 
 <ul>
-    <%arr.map(item => { %>
-        <li><%= item %></li>
-    <% }); %>
+  <% arr.map(item => { %>
+    <li><%= item %></li>
+  <% }); %>
 </ul>
 ```
+
+:::

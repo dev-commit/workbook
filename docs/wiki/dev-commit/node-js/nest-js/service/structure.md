@@ -1,47 +1,47 @@
 # Структура
 
-### starter.service.ts
+## Пример
 
-```js
-import { Injectable } from '@nestjs/common';
+::: code-group
+
+```ts [starter.service.ts]
+import { Injectable } from "@nestjs/common";
 
 @Injectable()
-export classStarterService{
-    getData() {
-        return [1, 2, 3, 4];
-    }
+export class StarterService {
+  getData() {
+    return [1, 2, 3, 4];
+  }
 }
 ```
 
-### starter.controller.ts
+```ts [starter.controller.ts]
+import { Controller, Get } from "@nestjs/common";
+import { StarterService } from "./starter.service";
 
-```js
-import { Controller, Get } from '@nestjs/common';
-import { StarterService } from './starter.service';
+@Controller("starter")
+export class StarterController {
+  // Реализация Dependency Injection для использования сервиса в классе
+  constructor(private readonly starterService: StarterService) {}
 
-@Controller('starter')
-export classStarterController{
-    // Реализация Dependency Injection для использования сервиса в классе
-    constructor(private readonly starterService: StarterService) {}
-
-    @Get()
-    get() {
-        return this.starterService.getData()
-    }
+  @Get()
+  get() {
+    return this.starterService.getData();
+  }
 }
 ```
 
-### starter.module.ts
-
-```js
-import { Module } from '@nestjs/common';
-import { StarterService } from './starter.service';
-import { StarterController } from './starter.controller';
+```ts [starter.module.ts]
+import { Module } from "@nestjs/common";
+import { StarterService } from "./starter.service";
+import { StarterController } from "./starter.controller";
 
 @Module({
-    imports: [],
-    controllers: [StarterController],
-    providers: [StarterService],
+  imports: [],
+  controllers: [StarterController],
+  providers: [StarterService],
 })
-export classStarterModule{}
+export class StarterModule {}
 ```
+
+:::
