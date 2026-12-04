@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "node-js/nest-js/";
-const title = "✅ Nest.js";
-const theme: TThemeTopics = "actual";
+const title = "Nest.js";
+const theme: TThemeTopics = null;
 
 const topics: ISidebarTopics[] = [
   {
@@ -22,6 +22,7 @@ const topics: ISidebarTopics[] = [
   },
   {
     title: "1. Controller",
+    child: true,
     children: [
       ["controller/http-methods", "HTTP-методы"],
       ["controller/url-params", "Динамические параметры в URL"],
@@ -31,18 +32,17 @@ const topics: ISidebarTopics[] = [
   },
   {
     title: "2. Service",
+    child: true,
     children: [["service/structure", emoji.star + "Структура"]],
   },
   {
     title: "3. Module",
+    child: true,
     children: [["module/structure", emoji.star + "Структура"]],
   },
   {
     title: "Инструменты",
-    children: [
-      ["libs/cli", "Nest CLI"],
-      ["libs/mongodb", "MongoDB"],
-    ],
+    children: [["libs/cli", "Nest CLI"]],
   },
 ];
 

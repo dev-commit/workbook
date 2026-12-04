@@ -17,7 +17,9 @@
 - Код модуля всегда выполняется в строгом режиме
 - Для экспорта обязательно нужно имя (кроме `export default`)
 
-## import
+## `import`
+
+### Варианты
 
 ```js
 // Импорт сущности, экспортированной по умолчанию
@@ -46,7 +48,9 @@ import * as obj from "./modules/lib";
 import "./modules/lib";
 ```
 
-## export
+## `export`
+
+### Варианты
 
 ```js
 // Экспорт сущности по умолчанию
@@ -67,7 +71,7 @@ export function libFunction() {
 }
 ```
 
-## Экспорт компонента по умолчанию
+### Экспорт компонента по умолчанию
 
 ```bash
 ./src/components/App/App.js
@@ -100,7 +104,7 @@ export default App;
 import App from "../App";
 ```
 
-## export default class
+### export default class
 
 <v-two :title="['Именованный класс', 'Анонимный класс']">
 <template #first>

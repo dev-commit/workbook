@@ -119,59 +119,31 @@
 const fs = require("fs");
 ```
 
-<v-two fix-right text-right>
-<template #first>
-
 ```js
+// 1 - Синхронный код
 console.log("START");
 ```
 
-</template>
-<template #last>
-
-- 1 - Синхронный код
-
-</template>
-</v-two>
-
-<v-two fix-right text-right>
-<template #first>
-
 ```js
+// 6 - Этап #1: _Timers_
 setTimeout(() => console.log("setTimeout 1"), 0); // A
 ```
 
-</template>
-<template #last>
-
-- 6 - Этап #1: _Timers_
-
-</template>
-</v-two>
-
-<v-two fix-right text-right>
-<template #first>
-
 ```js
+// 8 - Этап #5: _Check_
 setImmediate(() => console.log("setImmediate")); // B
 ```
-
-</template>
-<template #last>
-
-- 8 - Этап #5: _Check_
-
-</template>
-</v-two>
 
 - Этап _Poll_ идет перед _Check_ - Poll выполнится первым, но Callback перейдет на следующий Check
 - Это при условии, что идет чтение файла _readFile_, на _writeFile_ будет раньше (TODO: проверить)
 
-<v-two fix-right text-right>
-<template #first>
-
 <!-- prettier-ignore -->
 ```js
+// (C) Этап #4: _Poll_
+// 9 (F) - Микротаска #1: _nextTickQueue_
+// 10 (E) - Этап #5: _Check_
+// 11 (D) - Этап #1: _Timers_
+
 fs.readFile(__filename, () => {                              // C
   setTimeout(() => console.log("readFile setTimeout"), 0);   // D
   setImmediate(() => console.log("readFile setImmediate"));  // E
@@ -179,22 +151,11 @@ fs.readFile(__filename, () => {                              // C
 });
 ```
 
-</template>
-<template #last>
-
-- (C) Этап #4: _Poll_
-- 9 (F) - Микротаска #1: _nextTickQueue_
-- 10 (E) - Этап #5: _Check_
-- 11 (D) - Этап #1: _Timers_
-
-</template>
-</v-two>
-
-<v-two fix-right text-right>
-<template #first>
-
 <!-- prettier-ignore -->
 ```js
+// 4 (G) - Микротаска #2: _Other Microtasks Queue_
+// 5 (H) - Микротаска #1: _nextTickQueue_
+
 Promise.resolve()
   .then(() => {                                               // G
     console.log("Promise");
@@ -202,59 +163,20 @@ Promise.resolve()
   });
 ```
 
-</template>
-<template #last>
-
-- 4 (G) - Микротаска #2: _Other Microtasks Queue_
-- 5 (H) - Микротаска #1: _nextTickQueue_
-
-</template>
-</v-two>
-
-<v-two fix-right text-right>
-<template #first>
-
 ```js
+// 3 - Микротаска #1: _nextTickQueue_
 process.nextTick(() => console.log("Next Tick")); // I
 ```
 
-</template>
-<template #last>
-
-- 3 - Микротаска #1: _nextTickQueue_
-
-</template>
-</v-two>
-
-<v-two fix-right text-right>
-<template #first>
-
 ```js
+// 7 - Этап #1: _Timers_
 setTimeout(() => console.log("setTimeout 2"), 0); // J
 ```
 
-</template>
-<template #last>
-
-- 7 - Этап #1: _Timers_
-
-</template>
-</v-two>
-
-<v-two fix-right text-right>
-<template #first>
-
 ```js
+// 2 - Синхронный код
 console.log("END");
 ```
-
-</template>
-<template #last>
-
-- 2 - Синхронный код
-
-</template>
-</v-two>
 
 ::: warning
 

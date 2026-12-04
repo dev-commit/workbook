@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "node-js/express/";
-const title = "✅ Express";
-const theme: TThemeTopics = "actual";
+const title = "Express";
+const theme: TThemeTopics = null;
 
 const topics: ISidebarTopics[] = [
   {

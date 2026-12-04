@@ -2,9 +2,10 @@
 
 ## Пример
 
+- Можно добавить свой Middleware
+- `parser` - Middleware
+
 ```js
-// Можно добавить свой Middleware
-// parser - Middleware
 app.post("path", parser, (req, res) => {
   //
 });

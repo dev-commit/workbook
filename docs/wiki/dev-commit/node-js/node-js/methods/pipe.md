@@ -1,6 +1,8 @@
 # .pipe
 
-## Взять файл article.txt и записать его в news.txt
+## Варианты
+
+### Взять файл article.txt и записать его в news.txt
 
 ```js
 const fs = require("fs");
@@ -11,7 +13,7 @@ const myWriteShort = fs.createWriteStream(__dirname + "/news.txt");
 myReadShort.pipe(myWriteShort);
 ```
 
-## Вывод текстового файла на страницу
+### Вывод текстового файла на страницу
 
 ```js
 const fs = require("fs");
@@ -27,7 +29,7 @@ server.listen(3000, "127.0.0.1");
 console.log("Отслеживаем порт 3000");
 ```
 
-## Вывод html на страницу
+### Вывод html на страницу
 
 ```js
 const fs = require("fs");
@@ -43,7 +45,7 @@ server.listen(3000, "127.0.0.1");
 console.log("Отслеживаем порт 3000");
 ```
 
-## Вывод json на страницу
+### Вывод json на страницу
 
 ```js
 const fs = require("fs");

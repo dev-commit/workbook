@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "node-js/node-js/";
-const title = "✅ Node.js";
-const theme: TThemeTopics = "actual";
+const title = "Node.js";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {
@@ -49,24 +49,24 @@ const topics: ISidebarTopics[] = [
   {
     title: "Встроенные модули",
     children: [
-      ["nodejs-modules/http", getThemeMenu("method", ["http"])],
-      ["nodejs-modules/path", getThemeMenu("method", ["path"])],
-      ["nodejs-modules/events", getThemeMenu("method", ["events"])],
-      ["nodejs-modules/util", getThemeMenu("method", ["util"])],
-      ["nodejs-modules/os", getThemeMenu("method", ["os"])],
+      ["nodejs-modules/http", getThemeMenu("packages", ["http"])],
+      ["nodejs-modules/path", getThemeMenu("packages", ["path"])],
+      ["nodejs-modules/events", getThemeMenu("packages", ["events"])],
+      ["nodejs-modules/util", getThemeMenu("packages", ["util"])],
+      ["nodejs-modules/os", getThemeMenu("packages", ["os"])],
       [
         "nodejs-modules/worker_threads",
-        getThemeMenu("method", ["worker_threads"]),
+        getThemeMenu("packages", ["worker_threads"]),
       ],
     ],
   },
   {
     title: "Пакеты",
     children: [
-      ["package/body-parser", getThemeMenu("method", ["body-parser"])],
-      ["package/nodemailer", getThemeMenu("method", ["nodemailer"])],
-      ["package/nodemon", getThemeMenu("method", ["nodemon"])],
-      ["package/rimraf", getThemeMenu("method", ["rimraf"])],
+      ["package/body-parser", getThemeMenu("packages", ["body-parser"])],
+      ["package/nodemailer", getThemeMenu("packages", ["nodemailer"])],
+      ["package/nodemon", getThemeMenu("packages", ["nodemon"])],
+      ["package/rimraf", getThemeMenu("packages", ["rimraf"])],
     ],
   },
   {
@@ -75,6 +75,7 @@ const topics: ISidebarTopics[] = [
   },
   {
     title: "ES6 Modules",
+    child: true,
     children: [
       [
         "modules/module-es6-command",
@@ -85,6 +86,7 @@ const topics: ISidebarTopics[] = [
   },
   {
     title: "RequireJS",
+    child: true,
     children: [
       ["modules/require-js-structure", emoji.theory + "Структура модуля"],
       [

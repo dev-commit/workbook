@@ -20,9 +20,11 @@ npm i --save body-parser
 
 :::
 
-## view/about.ejs
+## Пример
 
-```html
+::: code-group
+
+```html [view/about.ejs]
 <form method="post" action="/about">
   <input type="email" name="email" placeholder="Email" />
   <input type="password" name="password" placeholder="Password" />
@@ -31,9 +33,7 @@ npm i --save body-parser
 </form>
 ```
 
-## index.js
-
-```js
+```js [index.js]
 const express = require("express");
 const bodyParser = require("body-parser");
 
@@ -58,3 +58,5 @@ app.post("/about", urlencodedParser, (req, res) => {
 
 app.listen(3000);
 ```
+
+:::
