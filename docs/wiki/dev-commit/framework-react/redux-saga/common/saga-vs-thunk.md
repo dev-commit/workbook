@@ -1,4 +1,6 @@
 # redux-saga vs redux-thunk
 
-- redux-thunk использует callback, поэтому возникает callback-hell
-- redux-saga использует генераторы, что избавляет от callback-hell
+## Информация
+
+- _redux-thunk_ использует callback, поэтому возникает callback-hell
+- _redux-saga_ использует генераторы, что избавляет от callback-hell

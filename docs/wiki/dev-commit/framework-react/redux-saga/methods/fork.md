@@ -1,11 +1,7 @@
 # fork
 
-- **fork**
-
 ```js
-import { fork } from 'redux-saga/effects'
-```
+import { fork } from "redux-saga/effects";
 
-```js
-yield fork(trackingSaga)
+yield fork(trackingSaga);
 ```

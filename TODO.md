@@ -29,8 +29,6 @@
 ## Темы для переноса
 
 - docs/wiki/dev-commit/framework-react/react-redux
-- docs/wiki/dev-commit/framework-react/redux-toolkit
-- docs/wiki/dev-commit/framework-react/redux-saga
 
 - docs/wiki/dev-commit/testing/testing
 - docs/wiki/dev-commit/testing/jest

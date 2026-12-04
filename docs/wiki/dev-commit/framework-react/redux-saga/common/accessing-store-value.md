@@ -1,44 +1,44 @@
 # Доступ к значению Store из Saga
 
-sagas.js
+::: code-group
 
-```js
-// Данные из Селектора
-import { select } from "redux-saga/effects"
+```js [sagas.js]
+import { select } from "redux-saga/effects";
+import { getTimerSelector } from "./selectors";
+import { store } from "./store";
 
+// Вариант 1: данные из селектора
 export function* setCurrentStepAsync() {
-    const isTimer: boolean = yield select(getTimerSelector)
+  const isTimer = yield select(getTimerSelector);
+}
+
+// Вариант 2: данные напрямую из Store
+export function* setCurrentStepAsync() {
+  const isTimer = store.getState().playground.isTimer;
 }
 ```
 
-```js
-// Данные напрямую из Store
-import { store } from "./store"
+```js [selectors.js]
+import { createSelector } from "reselect";
 
-export function* setCurrentStepAsync() {
-    const isTimer = store.getState().playground.isTimer
-}
+const getTimer = (state) => state.playground.isTimer;
+export const getTimerSelector = createSelector(getTimer, (state) => state);
 ```
 
-selectors.js
+```js [store.js]
+import { configureStore } from "@reduxjs/toolkit";
+import createSagaMiddleware from "redux-saga";
+import playgroundReducer from "./playgroundSlice";
 
-```js
-import { createSelector } from "reselect"
-
-const getTimer = (state) => state.playground.isTimer
-export const getTimerSelector = createSelector(getTimer, (state) => state)
-```
-
-store.js
-
-```js
-import { configureStore } from "@reduxjs/toolkit"
+const sagaMiddleware = createSagaMiddleware();
 
 export const store = configureStore({
-    reducer: {
-        playground: playgroundReducer,
-    },
-    middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),
-})
+  reducer: {
+    playground: playgroundReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),
+});
 ```
+
+:::

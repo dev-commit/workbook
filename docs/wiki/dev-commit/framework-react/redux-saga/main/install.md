@@ -1,15 +1,8 @@
 # Установка и настройка
 
-## Пакеты
-
-### Redux Toolkit
-
 ```bash
+# Redux Toolkit
 npm i --save react-redux @reduxjs/toolkit
-```
-
-### Redux Saga
-
-```bash
+# Redux Saga
 npm i --save redux-saga
 ```

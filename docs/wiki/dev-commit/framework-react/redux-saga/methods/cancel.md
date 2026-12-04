@@ -1,11 +1,7 @@
 # cancel
 
-- **cancel**
-
 ```js
-import { cancel } from 'redux-saga/effects'
-```
+import { cancel } from "redux-saga/effects";
 
-```js
-yield cancel()
+yield cancel();
 ```

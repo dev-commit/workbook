@@ -1,6 +1,10 @@
 # Информация
 
+## Информация
+
 ::: info
-https://redux-toolkit.js.org/
-https://github.com/reduxjs/redux-toolkit
+
+- https://redux-toolkit.js.org/ - Документация
+- https://github.com/reduxjs/redux-toolkit - GitHub
+
 :::
