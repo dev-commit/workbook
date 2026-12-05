@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "common/linters/";
-const title = "✅ Linters";
-const theme: TThemeTopics = "actual";
+const title = "Linters";
+const theme: TThemeTopics = "tech";
 
 const topics: ISidebarTopics[] = [
   {
@@ -18,8 +18,8 @@ const topics: ISidebarTopics[] = [
     children: [
       ["prettier/info", getTopicSubtitle("info")],
       ["prettier/vscode-plugin", "Плагин для VSCode"],
-      ["prettier/prettierrc", getThemeMenu("method", [".prettierrc.json"])],
-      ["prettier/prettierignore", getThemeMenu("method", [".prettierignore"])],
+      ["prettier/prettierrc", getThemeMenu("outline", [".prettierrc.json"])],
+      ["prettier/prettierignore", getThemeMenu("outline", [".prettierignore"])],
       ["prettier/import-order", "Настройка порядка импортов"],
     ],
   },
@@ -30,7 +30,7 @@ const topics: ISidebarTopics[] = [
       ["eslint/main", "Основное"],
       ["eslint/disable", "Disable"],
       ["eslint/import-order", "Настройка порядка импортов"],
-      ["eslint/eslintrc", getThemeMenu("method", [".eslintrc.js"])],
+      ["eslint/eslintrc", getThemeMenu("outline", [".eslintrc.js"])],
       ["eslint/typescript", "TypeScript"],
     ],
   },
@@ -40,10 +40,6 @@ const topics: ISidebarTopics[] = [
       ["stylelint/info", getTopicSubtitle("info")],
       ["stylelint/install", getTopicSubtitle("install")],
     ],
-  },
-  {
-    title: "TSLint",
-    children: [["tslint/info", getTopicSubtitle("info")]],
   },
   {
     title: "Husky",

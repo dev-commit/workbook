@@ -8,9 +8,10 @@
 npx create-next-app@latest
 ```
 
-- У Next.js 2 версии роутера. При установке спросит, какой использовать:
-  - _App Router_ (recommended)
-  - _Pages Router_ (старый)
+У Next.js 2 версии роутера. При установке спросит, какой использовать:
+
+- _App Router_ (recommended)
+- _Pages Router_ (старый)
 
 ```plaintext
 > npx create-next-app@latest

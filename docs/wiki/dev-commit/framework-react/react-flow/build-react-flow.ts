@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/react-flow/";
-const title = "✅ React Flow";
-const theme: TThemeTopics = "actual";
+const title = "React Flow";
+const theme: TThemeTopics = null;
 
 const topics: ISidebarTopics[] = [
   {
@@ -44,10 +44,12 @@ const topics: ISidebarTopics[] = [
   },
   {
     title: "Nodes",
+    child: true,
     children: [["elements/nodes", emoji.star + "Nodes"]],
   },
   {
     title: "Edges",
+    child: true,
     children: [
       ["elements/edges", emoji.star + "Edges"],
       ["elements/custom-edge", "Custom Edge"],
@@ -61,13 +63,6 @@ const topics: ISidebarTopics[] = [
   {
     title: "Styles",
     children: [["styles/classNames", "classNames"]],
-  },
-  {
-    title: "Implementation",
-    children: [
-      ["implementation/topics", "Темы из документации"],
-      ["implementation/features", "Функционал"],
-    ],
   },
 ];
 

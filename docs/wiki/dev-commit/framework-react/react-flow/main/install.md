@@ -2,10 +2,11 @@
 
 ::: warning
 
-- В React Flow v12 пакет `reactflow` переименован в `@xyflow/react`:
-  - установка - `npm i @xyflow/react`
-  - компонент `ReactFlow` импортируется по имени: `import { ReactFlow } from "@xyflow/react"`
-  - стили - `@xyflow/react/dist/style.css` вместо `reactflow/dist/style.css`
+В React Flow v12 пакет `reactflow` переименован в `@xyflow/react`:
+
+- Установка - `npm i @xyflow/react`
+- Компонент `ReactFlow` импортируется по имени: `import { ReactFlow } from "@xyflow/react"`
+- Стили - `@xyflow/react/dist/style.css` вместо `reactflow/dist/style.css`
 
 :::
 

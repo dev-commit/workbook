@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/next-js/";
-const title = "✅ Next.js";
-const theme: TThemeTopics = "actual";
+const title = "Next.js";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {
@@ -62,12 +62,6 @@ const topics: ISidebarTopics[] = [
   {
     title: "Запросы на сервер",
     children: [
-      ["fetch/info", getTopicSubtitle("info"), "check"],
-      [
-        "fetch/getInitialProps",
-        getThemeMenu("method", ["getInitialProps"]),
-        "check",
-      ],
       [
         "fetch/getServerSideProps",
         getThemeMenu("method", ["getServerSideProps"]),

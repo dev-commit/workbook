@@ -47,7 +47,7 @@ Read more: https://nextjs.org/docs/messages/export-image-api
 
 :::
 
-#### 1 способ: Отключить оптимизацию
+### Способ отключить оптимизацию
 
 ```js
 // next.config.js

@@ -1,6 +1,8 @@
 # useStore
 
-## Простой вариант
+## Варианты
+
+### Простой вариант
 
 ```ts
 import useStore from "../store/store";
@@ -12,7 +14,7 @@ const App: React.FC = () => {
 };
 ```
 
-## Селектор
+### Селектор
 
 ```ts
 import { useShallow } from "zustand/react/shallow";

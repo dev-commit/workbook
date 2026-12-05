@@ -8,11 +8,13 @@
 
 :::
 
-## 1. Установка плагина
+## Алгоритм
+
+### 1. Установка плагина
 
 <v-breadcrumbs :items="['Extensions', 'Prettier - Code formatter', 'Install', 'Reload']" />
 
-## 2. Настройка плагина для определенных файлов
+### 2. Настройка плагина для определенных файлов
 
 <v-breadcrumbs :items="['View', 'Command Palette...']" />
 
@@ -32,7 +34,7 @@
 
 - В примере Prettier будет применяться ко всем файлам HTML во всех проектах
 
-## 3. Применение Prettier при сохранении файла
+### 3. Применение Prettier при сохранении файла
 
 <v-breadcrumbs :items="['File', 'Preferences', 'Settings']" />
 
@@ -40,7 +42,7 @@
 
 <img src="../@img/vscode-plugin/format-on-save.png" style="width: 400px" />
 
-## 4. Стандартный конфиг Prettier в VSCode
+### 4. Стандартный конфиг Prettier в VSCode
 
 - Если в проекте есть файл _.prettierrc.json_, то конфиги будут браться из него, а не из настроек VSCode
 

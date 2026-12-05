@@ -1,6 +1,8 @@
 # Подключение изображений
 
-## 1. Глобальный файл из директории "public"
+## Варианты
+
+### 1. Глобальный файл из директории "public"
 
 - Обязательно задавать атрибуты _width_ и _height_
 
@@ -18,7 +20,7 @@ const App = () => {
 
 :::
 
-## 2. Локальный файл
+### 2. Локальный файл
 
 ::: info
 
@@ -37,7 +39,7 @@ const App = () => {
 };
 ```
 
-## 3. Background-image в CSS
+### 3. Background-image в CSS
 
 - Работает как обычно
 
@@ -49,7 +51,7 @@ const App = () => {
 }
 ```
 
-## 4. Background-image в JSX
+### 4. Background-image в JSX
 
 ```jsx
 import Image from "next/image";
