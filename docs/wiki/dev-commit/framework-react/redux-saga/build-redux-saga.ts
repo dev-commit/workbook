@@ -4,8 +4,8 @@ import { getTopicSubtitle, getThemeMenu } from "docs/utils";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/redux-saga/";
-const title = "✅ Redux Saga";
-const theme: TThemeTopics = "actual";
+const title = "Redux Saga";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {

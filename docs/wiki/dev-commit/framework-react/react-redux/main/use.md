@@ -137,7 +137,7 @@ export default App;
 
 ::: warning
 
-- Хуки `useSelector` и `useDispatch` - рекомендуемый способ. `connect` поддерживается для совместимости (см. [connect](../methods/connect.md))
+- Хуки `useSelector` и `useDispatch` - рекомендуемый способ. `connect` поддерживается для совместимости
   :::
 
 ### 6. ACTION TYPES

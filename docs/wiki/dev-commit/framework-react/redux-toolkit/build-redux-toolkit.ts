@@ -4,8 +4,8 @@ import { getTopicSubtitle, getThemeMenu } from "docs/utils";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/redux-toolkit/";
-const title = "✅ Redux Toolkit";
-const theme: TThemeTopics = "actual";
+const title = "Redux Toolkit";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {
