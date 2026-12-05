@@ -1,6 +1,8 @@
 # Приватный метод
 
-## Простой приватный метод и свойство
+## Варианты
+
+### Простой приватный метод и свойство
 
 ```js
 function User() {
@@ -17,7 +19,7 @@ const user = new User();
 user.publicMethod(); // => 'private method call77'
 ```
 
-## Сохранение this в замыкании
+### Сохранение this в замыкании
 
 ```js
 function User() {
@@ -35,7 +37,7 @@ const user = new User();
 user.publicMethod(); // => 'Tony'
 ```
 
-## Стрелочная функция
+### Стрелочная функция
 
 ```js
 function User() {

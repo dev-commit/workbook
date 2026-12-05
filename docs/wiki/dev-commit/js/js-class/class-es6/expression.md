@@ -4,7 +4,9 @@
 
 - Классы являются функциями, поэтому класс можно объявить двумя способами
 
-## 1. Class Declaration
+## Варианты
+
+### 1. Class Declaration
 
 ```js
 class Task {
@@ -14,7 +16,7 @@ class Task {
 }
 ```
 
-## 2. Class Expression (выражение класса)
+### 2. Class Expression (выражение класса)
 
 ```js
 const Task = class Task {

@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "js/js-web-api/";
-const title = "✅ Web API";
-const theme: TThemeTopics = "actual";
+const title = "Web API";
+const theme: TThemeTopics = null;
 
 const topics: ISidebarTopics[] = [
   {

@@ -18,17 +18,19 @@ function Admin() {
 }
 ```
 
-### 2. Наследование. В прототип Admin добавили всё из прототипа User
+### 2.1 Наследование. В прототип Admin добавили всё из прототипа User
 
 ```js
 Admin.prototype = Object.create(User.prototype);
 const admin = new Admin();
 ```
 
-### 2. Наследование. Без добавления в прототип Admin (результат аналогичен)
+### 2.2 Наследование. Без замены прототипа Admin (результат аналогичен)
 
 ```js
-const admin = Object.setPrototypeOf(new Admin(), User.prototype);
+// Admin.prototype не заменяется, а наследует от User.prototype: constructor сохраняется
+Object.setPrototypeOf(Admin.prototype, User.prototype);
+const admin = new Admin();
 ```
 
 ### 3. Добавление методов к Admin.prototype (при необходимости)
@@ -50,10 +52,11 @@ Admin.prototype.userFunc = function () {
 
 ### 5. Вызов метода родителя внутри своего (при необходимости)
 
+- Если вызвать просто User.prototype.userFunc(), то в качестве this функция userFunc получит User.prototype, а это неверно, нужен текущий объект
+
 ```js
 Admin.prototype.adminUserFunc = function () {
   // Вызвать метод родителя, передав ему текущие аргументы.
-  // Если вызвать просто User.prototype.userFunc(), то в качестве this функция userFunc получит User.prototype, а это неверно, нужен текущий объект
   User.prototype.userFunc.apply(this, arguments);
 };
 ```

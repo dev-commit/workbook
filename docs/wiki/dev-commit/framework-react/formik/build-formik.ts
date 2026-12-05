@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/formik/";
-const title = "✅ Formik";
-const theme: TThemeTopics = "actual";
+const title = "Formik";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {

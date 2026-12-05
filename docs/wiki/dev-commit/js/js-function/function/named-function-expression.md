@@ -15,6 +15,8 @@
 - С Function Declaration так поступить нельзя
 - NFE нельзя перезаписать
 
+## Пример
+
 ```js
 const f = function sayHi(name) {
   console.log(sayHi); // Изнутри функции - видно (выведет код функции)

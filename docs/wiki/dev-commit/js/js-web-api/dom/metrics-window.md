@@ -1,11 +1,13 @@
 # Размеры и прокрутка страницы
 
-## Информация
+## Пример
 
 ```js
 let a = document.documentElement.clientWidth; // Ширина минус прокрутка
 let a = window.innerWidth; // Вся ширина окна
 ```
+
+## Методы
 
 ### `clientWidth` и `clientHeight`
 

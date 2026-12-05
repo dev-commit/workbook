@@ -1,6 +1,8 @@
 # Свойство constructor
 
-## Свойство constructor по умолчанию
+## Варианты
+
+### Свойство constructor по умолчанию
 
 ```js
 // У каждой функции по умолчанию есть свойство prototype, содержащее объект
@@ -11,7 +13,7 @@ MyFunc.prototype = {
 const a = new MyFunc(); // => MyFunc {} __proto__: constructor: ƒ MyFunc()
 ```
 
-## Перезапись свойства constructor
+### Перезапись свойства constructor
 
 ```js
 function MyFunc() {}
@@ -21,7 +23,7 @@ MyFunc.prototype = {
 const a = new MyFunc(); // => MyFunc {} __proto__: jumps: true
 ```
 
-## Создание объекта с тем же конструктором, что и данный
+### Создание объекта с тем же конструктором, что и данный
 
 ```js
 function User(name) {

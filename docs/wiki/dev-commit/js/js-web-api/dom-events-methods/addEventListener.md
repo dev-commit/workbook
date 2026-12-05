@@ -2,16 +2,16 @@
 
 ## Приоритетность событий
 
-### Атрибут HTML + DOM-свойство + addEventListener
+**1. Атрибут HTML + DOM-свойство + addEventListener**
 
 - DOM-свойство перебьёт Атрибут HTML
 - _Выведет_: DOM-свойство и addEventListener
 
-### Атрибут HTML + addEventListener
+**2. Атрибут HTML + addEventListener**
 
 - _Выведет_: Атрибут HTML и addEventListener
 
-## 1. addEventListener и removeEventListener
+## 1. `addEventListener` и `removeEventListener`
 
 - Если функцию не сохранить где-либо, а просто передать в addEventListener, то потом получить её обратно, чтобы снять обработчик, будет невозможно
 - Нет метода, который позволяет считать обработчики событий, назначенные через addEventListener
@@ -108,8 +108,8 @@ element.addEventListener(
 
 ### Обработчики некоторых событий можно назначать только через addEventListener
 
-- transitionend
-- DOMContentLoaded
+- `transitionend`
+- `DOMContentLoaded`
 
 ```js
 element.ontransitionend = function () {

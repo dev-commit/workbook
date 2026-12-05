@@ -1,6 +1,6 @@
 # Методы и свойства элементов страницы
 
-## innerHTML
+## `innerHTML`
 
 ::: danger
 
@@ -19,7 +19,7 @@
 element.innerHTML = "<h2>new text</h2>";
 ```
 
-## outerHTML
+## `outerHTML`
 
 ::: danger
 

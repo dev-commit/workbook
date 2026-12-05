@@ -17,7 +17,7 @@
 2. `BOM` - объектная модель браузера
 3. Глобальные переменные, объекты, функции и т.д.
 
-## window.document
+## `window.document`
 
 ```js
 const a = window.document; // HTML документ

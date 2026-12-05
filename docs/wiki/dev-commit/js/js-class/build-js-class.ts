@@ -5,8 +5,8 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "js/js-class/";
-const title = "✅ Class";
-const theme: TThemeTopics = "actual";
+const title = "Class";
+const theme: TThemeTopics = "js";
 
 const topics: ISidebarTopics[] = [
   {

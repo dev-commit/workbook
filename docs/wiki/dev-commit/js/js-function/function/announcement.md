@@ -43,7 +43,7 @@ const Task = function Task() {
 const task = new Task();
 ```
 
-### Функцию можно скопировать в другую переменную
+**Функцию можно скопировать в другую переменную**
 
 ```js
 function sayHi() {
@@ -82,7 +82,7 @@ const count = (function (num) {
 })(3);
 ```
 
-### Анонимная функция
+**Анонимная функция**
 
 ```js
 function ask(question, yes, no) {
@@ -101,7 +101,7 @@ ask(
 );
 ```
 
-### Возвращение функции
+**Возвращение функции**
 
 ```js
 const func = function () {

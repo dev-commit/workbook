@@ -1,6 +1,6 @@
 # classList
 
-## element.classList
+## `element.classList`
 
 ```js
 element.classList; // Псевдо-массив классов элемента (перебор в for)

@@ -1,6 +1,6 @@
 # Мультивставка: insertAdjacentHTML и DocumentFragment
 
-## insertAdjacentHTML
+## `insertAdjacentHTML`
 
 - Обычные методы вставки работают с одним узлом. Но есть и способы вставлять множество узлов одновременно
 - `elem.insertAdjacentHTML(where, html)` - вставка строки HTML в любое место документа, в том числе и между узлами
@@ -14,7 +14,7 @@
 
 <img src="../@img/multi-insert/insert-adjacent.png" />
 
-## DocumentFragment
+## `DocumentFragment`
 
 ::: tip Определение
 

@@ -2,17 +2,13 @@
 
 ## Информация
 
-<v-two>
+<v-two :title="['Все узлы, включая текстовые и комментарии', 'Только узлы-элементы']">
 <template #first>
-
-**Все узлы, включая текстовые и комментарии**
 
 <img src="../@img/element-get/dom-links1.png" style="width: 400px" />
 
 </template>
 <template #last>
-
-**Только узлы-элементы**
 
 <img src="../@img/element-get/dom-links2.png" style="width: 400px" />
 

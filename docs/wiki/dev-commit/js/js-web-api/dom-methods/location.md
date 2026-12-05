@@ -1,6 +1,8 @@
 # Open / Location
 
-## Открытие окна
+## Примеры
+
+### Открытие окна
 
 ```js
 const newWin = window.open("", "Новое окно", "width=400, height=300");

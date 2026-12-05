@@ -12,6 +12,6 @@ elem.addEventListener("click", () => console.log("Привет"), { capture: tru
 elem.addEventListener("click", () => console.log("Привет"), true);
 ```
 
-### Чтобы убрать обработчик removeEventListener, нужна та же фаза
+**Чтобы убрать обработчик removeEventListener, нужна та же фаза**
 
 - Если мы добавили обработчик `addEventListener(..., true)`, то мы должны передать то же значение аргумента capture в `removeEventListener(..., true)`, когда снимаем обработчик

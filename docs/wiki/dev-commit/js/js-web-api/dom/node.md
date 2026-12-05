@@ -35,7 +35,7 @@ console.log(document.body instanceof Node); // true
 const a = element.nodeType;
 ```
 
-```js
+```js{2,4}
 // Значения nodeType
 ELEMENT_NODE = 1;
 ATTRIBUTE_NODE = 2;
