@@ -1,30 +1,54 @@
 # Общая структура
 
+## Информация
+
 ::: info
-https://github.com/wix-incubator/react-dataflow-example/tree/master/src/store
+
+- https://github.com/wix-incubator/react-dataflow-example/tree/master/src/store - Структура Store
+
 :::
+
+## Структура
+
 - ./src/store.js
 
-#### Одна директория
+<v-two :title="['Одна директория', 'Отдельные директории']">
+<template #first>
 
 ```bash
-├──src│   ├──store│   │   ├──actions│   │   │   └── index.js
-│   │   ├──reducers│   │   │   └── index.js
-│   │   │   └── reducer-starter.js
-│   │   ├──constants│   │   │   └── actionTypes.js
-│   │   └── store.js
-│   ├── index.js
-```
-
-#### Отдельные директории
-
-```bash
-├──src│   ├──actions│   │   └── index.js
-│   ├──reducers│   │   └── index.js
+📂 src
+├── 📂 store
+│   ├── 📂 actions
+│   │   └── index.js
+│   ├── 📂 reducers
+│   │   ├── index.js
 │   │   └── reducer-starter.js
-│   ├──constants│   │   └── actionTypes.js
-│   ├──stores│   │   └── store.js
-│   ├── index.js
+│   ├── 📂 constants
+│   │   └── actionTypes.js
+│   └── store.js
+└── index.js
 ```
 
-<!-- <img src="../@img/react-redux-structure.png" width="750px"/> -->
+</template>
+<template #last>
+
+```bash
+📂 src
+├── 📂 actions
+│   └── index.js
+├── 📂 reducers
+│   ├── index.js
+│   └── reducer-starter.js
+├── 📂 constants
+│   └── actionTypes.js
+├── 📂 store
+│   └── store.js
+└── index.js
+```
+
+</template>
+</v-two>
+
+## Схема
+
+<img src="../@img/structure-common/react-redux-structure.png" style="width: 750px" />

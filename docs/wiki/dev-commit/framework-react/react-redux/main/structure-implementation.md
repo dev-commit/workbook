@@ -1,40 +1,44 @@
 # Структура реализации
 
-<!-- <img src="../@img/react-redux-dispatch.png" width="1000px"/> -->
+## Схема
+
+<img src="../@img/structure-implementation/react-redux-dispatch.png" style="width: 900px" />
+
+## Структура
 
 ### 1. View
 
 - Нажали на кнопку
-- Срабатывает store.dispatch(setName('Tony'))
-- Через mapDispatchToProps()
+- Срабатывает `store.dispatch(setName('Tony'))`
+- Через `mapDispatchToProps()`
 
 ```js
-store.dispatch(setName('Tony'));
+store.dispatch(setName("Tony"));
 ```
 
 ### 2. Action
 
 ```js
-const setName = name => ({
-	type: 'NAME',
-	payload: name
+const setName = (name) => ({
+  type: "NAME",
+  payload: name,
 });
 ```
 
 ### 3. Middleware
 
 ```js
-const starterMiddleware = store => next => action => {
-    // action           => { type: "NAME", payload: "Tony" }  - Action
-    // state.getState() => { reducerStarter: { name: "" } }   - Prev State
+const starterMiddleware = (store) => (next) => (action) => {
+  // action           => { type: "NAME", payload: "Tony" }  - Action
+  // store.getState() => { reducerStarter: { name: "" } }   - Prev State
 
-    // Вызывается Reducer
-    const newState = next(action);
-    
-    // state.getState() => { reducerStarter: { name: "Tony" } }   - New State
+  // Вызывается Reducer
+  const newState = next(action);
 
-    return newState;
-}
+  // store.getState() => { reducerStarter: { name: "Tony" } }   - New State
+
+  return newState;
+};
 ```
 
 ### 4. Reducer
@@ -43,14 +47,15 @@ const starterMiddleware = store => next => action => {
 
 ```js
 const reducerStarter = (state, action) => {
-    switch (action.type) {
-        case 'NAME':
-        	return {
-        		...state,
-        		name: action.payload
-        	}
-        default: return state;
-    }
+  switch (action.type) {
+    case "NAME":
+      return {
+        ...state,
+        name: action.payload,
+      };
+    default:
+      return state;
+  }
 };
 ```
 
@@ -61,16 +66,13 @@ const reducerStarter = (state, action) => {
 
 ```js
 const AppRedux = ({ reduxStarterData }) => {
-    //
-}
-const mapStateToProps = state => ({
-	reduxStarterData: state.reducerStarter
-})
+  //
+};
+const mapStateToProps = (state) => ({
+  reduxStarterData: state.reducerStarter,
+});
 const mapDispatchToProps = {
-    setName
-}
-export default connect(
-	mapStateToProps,
-	mapDispatchToProps
-)(AppRedux);
+  setName,
+};
+export default connect(mapStateToProps, mapDispatchToProps)(AppRedux);
 ```

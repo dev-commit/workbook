@@ -109,6 +109,7 @@ export const NAV: IHeaderMenuNav[] = [
     text: "Теория",
     children: getNav([
       wikiUiKit,
+      wikiApproaches,
       wikiAlgoritms,
       wikiDataStructures,
       wikiProgramming,
@@ -116,7 +117,6 @@ export const NAV: IHeaderMenuNav[] = [
       wikiDesignPatterns,
       wikiSolid,
       wikiRefactoring,
-      wikiApproaches,
       null,
       wikiMethodologyDev,
       wikiAgile,

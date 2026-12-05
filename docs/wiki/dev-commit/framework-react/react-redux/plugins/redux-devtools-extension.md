@@ -1,69 +1,34 @@
-# redux-devtools-extension
+# @redux-devtools/extension
+
+## Информация
 
 ::: info
-https://github.com/zalmoxisus/redux-devtools-extension
-https://chrome.google.com/webstore/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=ru
+
+- https://github.com/reduxjs/redux-devtools/tree/main/extension - @redux-devtools/extension
+- https://chromewebstore.google.com/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd - Redux DevTools в Интернет-магазине Chrome
+
 :::
-npm i --save redux-devtools-extension # для работы devtools
 
-## Использование
+- Пакет подключает store к браузерному расширению Redux DevTools: в нём видны все action, состояние после каждого action и разница между состояниями, можно «путешествовать во времени»
+- Нужны оба: расширение в браузере и пакет в проекте. Если расширение не установлено, `composeWithDevTools` работает как обычный `compose`, и приложение не падает
+- Заменяет устаревший пакет `redux-devtools-extension`, API тот же
 
-### Минимальный вариант
+```bash
+npm i @redux-devtools/extension
+```
+
+## Пример
 
 ```js
-import { createStore } from 'redux';
-import { composeWithDevTools } from 'redux-devtools-extension';
-import rootReducer from './reducers';
+// redux/store.js
+import { createStore, applyMiddleware } from "redux";
+import { composeWithDevTools } from "@redux-devtools/extension";
+import { thunk } from "redux-thunk";
+import rootReducer from "./reducers";
 
+// composeWithDevTools оборачивает middleware и подключает расширение
 export default createStore(
-	rootReducer,
-	composeWithDevTools()
+  rootReducer,
+  composeWithDevTools(applyMiddleware(thunk)),
 );
-```
-
-### Вместе с "redux-thunk"
-
-```js
-import { createStore, applyMiddleware } from 'redux';
-import { composeWithDevTools } from 'redux-devtools-extension';
-import thunk from 'redux-thunk';
-import rootReducer from './reducers';
-
-export default createStore(
-	rootReducer,
-	composeWithDevTools(
-		applyMiddleware(thunk)
-	)
-);
-```
-
-### Без "redux-devtools-extension", вместе с "compose"
-
-```js
-import { compose, createStore, applyMiddleware } from 'redux';
-import thunk from 'redux-thunk';
-import rootReducer from './reducers'
-
-const store = createStore(
-    rootReducer,
-    compose(
-        applyMiddleware(thunk),
-        window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
-    )
-);
-```
-
-### Без "redux-devtools-extension"
-
-- Если найдено расширение, то мы применяем его во второй аргумент createStore, в другом случае он будет undefined
-
-```js
-import { createStore } from 'redux';
-import rootReducer from './reducers'
-
-// Вынести в переменную
-const ext = window.__REDUX_DEVTOOLS_EXTENSION__;
-const devtoolMiddleware = ext && ext();
-
-export default createStore(rootReducer, devtoolMiddleware);
 ```

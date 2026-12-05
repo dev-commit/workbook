@@ -1,148 +1,148 @@
 # React-Redux
 
-## 1. PROVIDER
+## Установка
 
-```js
-import React from 'react';
-import ReactDOM from 'react-dom';
+```bash
+npm i redux react-redux redux-thunk @redux-devtools/extension
+```
 
-import { Provider } from 'react-redux';
-import store from './redux/store';
+- Версии: react-redux 9, redux 5, redux-thunk 3, React 18+
 
-import App from './App';
+::: warning
 
-ReactDOM.render(
-    <Provider store={store}>
-        <App />
-    </Provider>,
-    document.getElementById('root')
+- Пакет `redux-devtools-extension` устарел, вместо него - `@redux-devtools/extension`
+  :::
+
+## Пример
+
+### 1. PROVIDER
+
+```jsx
+// index.js
+import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
+
+import store from "./redux/store";
+import App from "./App";
+
+createRoot(document.getElementById("root")).render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
 );
 ```
 
-## 2. STORE
+### 2. STORE
 
 ```js
-import { createStore, applyMiddleware } from 'redux';
-import { composeWithDevTools } from 'redux-devtools-extension';
-import thunk from 'redux-thunk';
-import rootReducer from './reducers';
+// redux/store.js
+import { createStore, applyMiddleware } from "redux";
+import { composeWithDevTools } from "@redux-devtools/extension";
+import { thunk } from "redux-thunk";
+import rootReducer from "./reducers";
 
 export default createStore(
-	rootReducer,
-	composeWithDevTools(
-		applyMiddleware(thunk)
-	)
+  rootReducer,
+  composeWithDevTools(applyMiddleware(thunk)),
 );
 ```
 
-## 3. REDUCERS
+::: warning
 
-```js
-import { combineReducers } from 'redux';
-import reducerStarter from './reducer-starter';
+- В redux 5 `createStore` работает, но помечен как устаревший (deprecated) - так Redux рекомендует Redux Toolkit. Без пометки тот же метод доступен как `legacy_createStore`
+- В redux-thunk 3 нет экспорта по умолчанию: `import { thunk } from "redux-thunk"`
+  :::
+
+### 3. REDUCERS
+
+::: code-group
+
+```js [redux/reducers/index.js]
+import { combineReducers } from "redux";
+import reducerStarter from "./reducer-starter";
 
 export default combineReducers({
-    reducerStarter
+  reducerStarter,
 });
 ```
 
-```js
-import { NAME } from '../actionTypes';
+```js [redux/reducers/reducer-starter.js]
+import { NAME } from "../actionTypes";
 
 const initialState = {
-    name: ''
+  name: "",
 };
 
 const reducerStarter = (state = initialState, action) => {
-    switch (action.type) {
-        case NAME:
-            return {
-                ...state,
-                name: action.payload
-            }
-        default:
-            return state;
-    }
+  switch (action.type) {
+    case NAME:
+      return {
+        ...state,
+        name: action.payload,
+      };
+    default:
+      return state;
+  }
 };
 
 export default reducerStarter;
 ```
 
-## 4. ACTIONS (ACTIONS CREATOR)
+:::
+
+### 4. ACTIONS (ACTIONS CREATOR)
 
 ```js
-import { NAME } from './actionTypes';
+// redux/actions.js
+import { NAME } from "./actionTypes";
 
-// возвращает объект
+// Возвращает объект
 export const setName = (name) => ({
-    type: NAME,
-    payload: name
+  type: NAME,
+  payload: name,
 });
 
-// возвращает функцию (redux-thunk)
-export const setName = (name) => (dispatch) => {
-	dispatch({
-		type: NAME,
-		payload: name
-	})
+// Возвращает функцию (redux-thunk) - асинхронный action
+export const setNameAsync = (name) => async (dispatch) => {
+  const response = await fetch(`/api/user?name=${name}`);
+  const user = await response.json();
+  dispatch(setName(user.name));
 };
 ```
 
-## 5. COMPONENT
+### 5. COMPONENT
 
-App.js#### Connect
-
-```js
-import React from 'react';
-import {connect} from 'react-redux';
-import { setName } from '../../redux/actions';
-
-const App = ({ name, setName }) => {
-	return (
-		<>
-            <h1>{name}</h1>
-			<button onClick={() => setName('Jack')}>
-				Name Jack
-			</button>
-		</>
-	);
-}
-
-const mapStateToProps = state => ({name: state.reducerStarter.name
-})
-const mapDispatchToProps = {setName}
-export default connect(
-	mapStateToProps,
-	mapDispatchToProps
-)(App);
-```
-
-#### Hooks
-
-```js
-import React from 'react';
-import {useDispatch,useSelector} from 'react-redux';
-import { setName } from '../../redux/actions';
+```jsx
+// App.js
+import { useDispatch, useSelector } from "react-redux";
+import { setName, setNameAsync } from "./redux/actions";
 
 const App = () => {
-    constdispatch= useDispatch();
-    constname= useSelector(state => state.reducerStarter.name);
+  const dispatch = useDispatch();
+  const name = useSelector((state) => state.reducerStarter.name);
 
-	return (
-		<>
-            <h1>{name}</h1>
-			<button onClick={() => dispatch(setName('Jack'))}>
-				Name Jack
-			</button>
-		</>
-	);
-}
+  return (
+    <>
+      <h1>{name}</h1>
+      <button onClick={() => dispatch(setName("Jack"))}>Name Jack</button>
+      <button onClick={() => dispatch(setNameAsync("Tony"))}>
+        Name Tony (async)
+      </button>
+    </>
+  );
+};
 
 export default App;
 ```
 
-## 6. ACTION TYPES
+::: warning
+
+- Хуки `useSelector` и `useDispatch` - рекомендуемый способ. `connect` поддерживается для совместимости (см. [connect](../methods/connect.md))
+  :::
+
+### 6. ACTION TYPES
 
 ```js
-export const NAME = 'NAME';
+// redux/actionTypes.js
+export const NAME = "NAME";
 ```

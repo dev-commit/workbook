@@ -4,8 +4,8 @@ import { getTopicSubtitle, getThemeMenu } from "docs/utils";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/zustand/";
-const title = "✅ Zustand";
-const theme: TThemeTopics = "actual";
+const title = "Zustand";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {
@@ -19,8 +19,8 @@ const topics: ISidebarTopics[] = [
   {
     title: "API",
     children: [
-      ["api/useStore", getThemeMenu("method", ["useStore"])],
-      ["api/create", getThemeMenu("method", ["create"])],
+      ["api/useStore", getThemeMenu("method", ["useStore()"])],
+      ["api/create", getThemeMenu("method", ["create()"])],
     ],
   },
 ];

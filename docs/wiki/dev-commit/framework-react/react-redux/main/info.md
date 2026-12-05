@@ -1,5 +1,9 @@
 # Информация
 
+## Информация
+
 ::: info
-https://react-redux.js.org/
+
+- https://react-redux.js.org/
+
 :::

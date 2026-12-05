@@ -28,7 +28,7 @@
 
 ## Темы для переноса
 
-- docs/wiki/dev-commit/framework-react/react-redux
+- react-redux
 
 - docs/wiki/dev-commit/testing/testing
 - docs/wiki/dev-commit/testing/jest

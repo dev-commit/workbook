@@ -5,7 +5,7 @@ import { emoji } from "docs/constants";
 import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "theory/approaches/";
-const title = "📌 Подходы +";
+const title = "📌";
 const theme: TThemeTopics = "actual";
 
 const topics: ISidebarTopics[] = [
@@ -18,7 +18,6 @@ const topics: ISidebarTopics[] = [
       ["architecture/dir", "Структура директорий"],
     ],
   },
-
   {
     title: "Подходы и паттерны",
     children: [

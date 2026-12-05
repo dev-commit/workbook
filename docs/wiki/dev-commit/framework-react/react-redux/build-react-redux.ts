@@ -6,7 +6,7 @@ import { rootPath } from "docs/wiki/constants";
 
 const path = rootPath + "framework-react/react-redux/";
 const title = "React Redux";
-const theme: TThemeTopics = "actual";
+const theme: TThemeTopics = "react";
 
 const topics: ISidebarTopics[] = [
   {
@@ -23,7 +23,6 @@ const topics: ISidebarTopics[] = [
     title: "Методы",
     children: [
       ["methods/provider", getThemeMenu("method", ["Provider"])],
-      ["methods/connect", getThemeMenu("method", ["connect"])],
       ["methods/hooks", getThemeMenu("method", ["useDispatch", "useSelector"])],
     ],
   },
@@ -44,15 +43,9 @@ const topics: ISidebarTopics[] = [
       ["plugins/redux-thunk", getThemeMenu("method", ["redux-thunk"])],
       [
         "plugins/redux-devtools-extension",
-        getThemeMenu("method", ["redux-devtools-extension"]),
+        getThemeMenu("method", ["@redux-devtools/extension"]),
       ],
-      ["plugins/redux-actions", getThemeMenu("method", ["redux-actions"])],
-      ["plugins/redux-logger", getThemeMenu("method", ["redux-logger"])],
     ],
-  },
-  {
-    title: "Прочее",
-    children: [["other/constants-name", "Название констант"]],
   },
 ];
 
